@@ -183,8 +183,25 @@ main:has(#view-calendar.active){max-width:100%;padding-left:18px;padding-right:1
 
 
 
-.subjectAddRow{display:grid;grid-template-columns:minmax(0,1fr) 52px auto;gap:8px;margin-top:10px;align-items:center}.subjectAddRow input[type=color]{height:44px;padding:4px}.customSubjectList{display:grid;gap:7px;margin-top:10px}.customSubjectItem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid #28545c;border-radius:10px;background:#0a2a33}.customSubjectItem button{border:1px solid #74414d;background:#492936;color:#ffe7ec;border-radius:8px;padding:6px 10px}.customSubjectDot{width:12px;height:12px;border-radius:4px;display:inline-block;margin-right:8px;vertical-align:middle}@media(max-width:420px){.subjectAddRow{grid-template-columns:minmax(0,1fr) 44px}.subjectAddRow button{grid-column:1/-1}}
 
+.customSubjectList{display:grid;gap:10px;margin-top:12px}
+.subjectSelectWrap{position:relative}
+.subjectPickerSelect{appearance:none;-webkit-appearance:none;width:100%;min-height:48px;padding:10px 42px 10px 14px;border-radius:12px;border:1px solid #28616a;background:linear-gradient(135deg,#123640,#0d2933);color:#dffaf5;font-size:15px;font-weight:650;box-shadow:inset 0 1px 0 #ffffff0b,0 4px 14px #0002;outline:none}
+.subjectSelectWrap:after{content:"";position:absolute;right:16px;top:18px;width:9px;height:9px;border-right:2px solid #8fe5d9;border-bottom:2px solid #8fe5d9;transform:rotate(45deg);pointer-events:none}
+.subjectPickerSelect:focus{border-color:#39b7ac;box-shadow:0 0 0 3px #27c7b822}
+.subjectPickerSelect option{background:#102a32;color:#eaf8f6}
+.subjectEditor{display:grid;grid-template-columns:minmax(0,1fr) 86px;gap:9px;align-items:center;padding:12px;border:1px solid #28545c;border-radius:12px;background:#0a2a33}
+.subjectEditor .subjectNameInput{grid-column:1;min-width:0;width:100%;min-height:42px;padding:8px 10px;border:1px solid #385267;border-radius:9px;background:#142838;color:#eef6fb;font-size:15px}
+.subjectColorControl{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:82px}
+.subjectColorSwatchButton{width:76px;height:64px;min-width:76px;min-height:64px;border:3px solid #d8f4ef;border-radius:13px;box-shadow:0 0 0 2px #06151c,0 4px 14px #0006;cursor:pointer;padding:0}
+.subjectColorSwatchButton:focus{outline:2px solid #39b7ac;outline-offset:3px}
+.subjectColorHint{font-size:10px;color:#9bc5c6;line-height:1} 
+.subjectColorControl input[type=color]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.subjectEditorActions{grid-column:1/-1;display:flex;gap:8px}
+.subjectEditorActions button{border:1px solid #385267;background:#20384a;color:#e6eff5;border-radius:8px;padding:8px 12px;min-height:38px}
+.subjectEditorActions button[data-subject-save]{border-color:#398c83;color:#a8eee2}
+.subjectEditorActions button[data-subject-remove]{border-color:#74414d;background:#492936;color:#ffe7ec}
+@media(max-width:520px){.subjectEditor{grid-template-columns:minmax(0,1fr) 86px}.subjectEditorActions{grid-column:1/-1}}
 .taskStudyProgress{grid-column:1/-1;margin-top:2px}.taskStudyProgress>div:first-child{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:4px}.taskStudyProgress strong{color:#9AE8DC}.taskActions button[data-taskstart]{border-color:#27C7B8;color:#9AE8DC}
 
 
@@ -204,10 +221,8 @@ main:has(#view-calendar.active){max-width:100%;padding-left:18px;padding-right:1
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="StudyLog">
-<link rel="manifest" href="./manifest.json">
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
-<meta name="theme-color" content="#0b1420">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
 </head><body><main>
 <header class="top"><div><div class="brand"><span id="userBadge">📚</span> Study<span>Log</span></div><div class="muted" id="userGreeting">勉強の積み重ねを、見える化。</div></div><div class="muted" id="dateText"></div></header>
 
@@ -277,7 +292,7 @@ main:has(#view-calendar.active){max-width:100%;padding-left:18px;padding-right:1
 
 <div><label>現在の目標（分/日）</label><input id="settingsGoal" type="number" min="1" max="1440"></div>
 <div class="wide"><button class="btn primary" id="saveProfile" style="width:100%">設定を保存</button></div>
-<div class="wide subjectManager"><h3 style="margin:10px 0 4px;font-size:14px">科目の管理</h3><div class="muted">科目を追加すると、タイマー・手動記録・学習計画で選べるようになります。</div><div class="subjectAddRow"><input id="newSubjectName" maxlength="24" placeholder="新しい科目名"><input id="newSubjectColor" type="color" value="#55CFC2" aria-label="科目カラー"><button class="btn primary" id="addSubject" type="button">追加</button></div><div id="customSubjectList" class="customSubjectList"></div></div>
+<div class="wide subjectManager"><h3 style="margin:10px 0 4px;font-size:14px">科目の管理</h3><div class="muted">科目名や色を変更できます。ここで設定した科目はタイマー・手動記録・学習計画に共通して反映されます。</div><div class="subjectAddRow"><input id="newSubjectName" maxlength="24" placeholder="新しい科目名"><input id="newSubjectColor" type="color" value="#55CFC2" aria-label="科目カラー"><button class="btn primary" id="addSubject" type="button">追加</button></div><div id="customSubjectList" class="customSubjectList"></div></div>
 </div><div class="muted" id="profileStatus" style="margin-top:10px"></div></section>
 <section class="panel section"><h2>データ管理・初期化</h2><p class="muted">学習記録、目標、ユーザー名を初期状態に戻します。操作は確認してから実行されます。</p><button class="btn secondary" id="resetAll" style="width:100%;background:linear-gradient(120deg,#b33a60,#7e2c55)">すべて初期化</button></section><div class="panel section"><h2>バックアップ / 復元</h2><p class="muted">学習記録・目標・ユーザー設定・追加科目・学習計画をJSONファイルに保存できます。別端末への移行や復元にも使えます。</p><div class="backupActions"><button class="btn primary" id="backupExport">JSONバックアップを保存</button><button class="btn secondary" id="backupImportTrigger">バックアップから復元</button></div><input id="backupFile" type="file" accept=".json,application/json" style="display:none"><div class="backupNote">復元は現在の記録をバックアップ内容で置き換えます。実行前に確認します。</div></div>
 
@@ -292,9 +307,18 @@ main:has(#view-calendar.active){max-width:100%;padding-left:18px;padding-right:1
 <script>
 (()=>{const $=id=>document.getElementById(id);const KEY='studylog_v3_sessions',GKEY='studylog_v3_goal',PKEY='studylog_v5_profile';let sessions=[];try{sessions=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){sessions=[]}let profile={name:''};try{profile=Object.assign(profile,JSON.parse(localStorage.getItem(PKEY)||'{}'))}catch(e){}const TKEY='studylog_v1_tasks';let tasks=[];try{tasks=JSON.parse(localStorage.getItem(TKEY)||'[]');if(!Array.isArray(tasks))tasks=[]}catch(e){tasks=[]}let reminders=[];try{reminders=JSON.parse(localStorage.getItem('studylog_v1_reminders')||'[]');if(!Array.isArray(reminders))reminders=[]}catch(e){}let dailyStartReminder={enabled:true,time:'19:00',lastDate:''};try{dailyStartReminder=Object.assign(dailyStartReminder,JSON.parse(localStorage.getItem('studylog_v1_daily_start')||'{}'))}catch(e){}if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(dailyStartReminder.time))dailyStartReminder.time='19:00';let taskFilter='open';let goal=Number(localStorage.getItem(GKEY)||120);if(!goal||goal<1)goal=120;let monthlyTarget=Number(localStorage.getItem('studylog_v1_monthly_target')||1200);if(!Number.isFinite(monthlyTarget)||monthlyTarget<1||monthlyTarget>44640)monthlyTarget=1200;let active=false,elapsed=0,startStamp=0,interval=null,mode='stopwatch',pomodoroPhase='focus',pomodoroRounds=0,period='week',recordPeriod='week',calendarCursor=new Date(),selectedDay='';
 const colors={'数学':'#35D7FF','英語':'#FF6B6B','国語':'#FFD166','理科':'#A78BFA','社会':'#4ADE80','プログラミング':'#F472D0','資格勉強':'#FF9F43','その他':'#E5E7EB'};
-const SKEY='studylog_v1_custom_subjects',TIMERKEY='studylog_v1_timer';let customSubjects=[];try{customSubjects=JSON.parse(localStorage.getItem(SKEY)||'[]');if(!Array.isArray(customSubjects))customSubjects=[]}catch(e){customSubjects=[]}
-const baseSubjects=Object.keys(colors);const allSubjects=()=>[...baseSubjects,...customSubjects.map(x=>x.name).filter(n=>n&&!baseSubjects.includes(n))];
-const colorFor=s=>(customSubjects.find(x=>x.name===s)?.color)||colors[s]||'#55CFC2';
+const SKEY='studylog_v1_custom_subjects',SINIT='studylog_v1_subject_catalog_initialized',TIMERKEY='studylog_v1_timer';
+const baseSubjects=Object.keys(colors);let customSubjects=[];try{customSubjects=JSON.parse(localStorage.getItem(SKEY)||'[]');if(!Array.isArray(customSubjects))customSubjects=[]}catch(e){customSubjects=[]}
+const validSubject=x=>x&&typeof x.name==='string'&&x.name.trim()&&x.name.length<=24;
+if(localStorage.getItem(SINIT)!=='1'){
+  const extras=customSubjects.filter(x=>validSubject(x)&&!baseSubjects.includes(x.name)).map(x=>({name:x.name.trim(),color:/^#[0-9a-f]{6}$/i.test(x.color)?x.color:'#55CFC2'}));
+  customSubjects=[...baseSubjects.map(name=>({name,color:colors[name]})),...extras];
+  localStorage.setItem(SKEY,JSON.stringify(customSubjects));localStorage.setItem(SINIT,'1');
+}else{
+  customSubjects=customSubjects.filter(validSubject).map(x=>({name:x.name.trim(),color:/^#[0-9a-f]{6}$/i.test(x.color)?x.color:'#55CFC2'}));
+}
+const allSubjects=()=>customSubjects.map(x=>x.name);
+const colorFor=s=>customSubjects.find(x=>x.name===s)?.color||'#55CFC2';
 function legendHTML(subjects){return [...new Set(subjects)].map(sub=>`<div class="legenditem"><span class="swatch" style="background:${colorFor(sub)}"></span><span style="color:${colorFor(sub)};font-weight:700">${esc(sub)}</span></div>`).join('')}
 function subjectsIn(items){return items.flatMap(x=>Object.keys(x.bySubject||{})).filter(Boolean)}
 const dateKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;selectedDay=dateKey();
@@ -303,8 +327,46 @@ const minFmt=s=>{let m=Math.floor(s/60);return m>=60?`${Math.floor(m/60)}時間$
 const daySecs=d=>sessions.filter(x=>x.date===d).reduce((sum,x)=>sum+x.seconds,0);
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(sessions));localStorage.setItem(GKEY,String(goal));localStorage.setItem(PKEY,JSON.stringify(profile));localStorage.setItem(TKEY,JSON.stringify(tasks));localStorage.setItem('studylog_v1_reminders',JSON.stringify(reminders));localStorage.setItem('studylog_v1_daily_start',JSON.stringify(dailyStartReminder));localStorage.setItem('studylog_v1_monthly_target',String(monthlyTarget))};
 function refreshSubjectSelects(){['subject','manualSubject','taskSubject'].forEach(id=>{const el=$(id);if(!el)return;const old=el.value;el.innerHTML=allSubjects().map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');el.value=allSubjects().includes(old)?old:(allSubjects()[0]||'その他')})}
-let lastTimerSaved=0;function paintCustomSubjects(){const el=$('customSubjectList');if(!el)return;el.innerHTML=customSubjects.length?customSubjects.map((x,i)=>`<div class="customSubjectItem"><span><i class="customSubjectDot" style="background:${esc(x.color)}"></i>${esc(x.name)}</span><button type="button" data-subject-remove="${i}">削除</button></div>`).join(''):'<div class="muted">追加した科目はまだありません。</div>';el.querySelectorAll('[data-subject-remove]').forEach(b=>b.onclick=()=>{const x=customSubjects[Number(b.dataset.subjectRemove)];if(!x)return;if(sessions.some(v=>v.subject===x.name)||tasks.some(v=>v.subject===x.name)){alert('この科目を使った学習記録または計画があるため削除できません。データを保護するため科目名を維持してください。');return}if(!confirm(`「${x.name}」を科目一覧から削除しますか？`))return;customSubjects.splice(Number(b.dataset.subjectRemove),1);localStorage.setItem(SKEY,JSON.stringify(customSubjects));refreshSubjectSelects();paintCustomSubjects();paint()})}
-function addCustomSubject(){const name=$('newSubjectName').value.trim(),color=$('newSubjectColor').value;if(!name){alert('科目名を入力してください');return}if(allSubjects().includes(name)){alert('同じ名前の科目がすでにあります');return}if(name.length>24)return;customSubjects.push({name,color});localStorage.setItem(SKEY,JSON.stringify(customSubjects));$('newSubjectName').value='';refreshSubjectSelects();paintCustomSubjects();$('subject').value=name;alert('科目を追加しました') }
+let lastTimerSaved=0;
+function persistSubjects(){localStorage.setItem(SKEY,JSON.stringify(customSubjects));localStorage.setItem(SINIT,'1')}
+function paintCustomSubjects(selectedName){
+  const el=$('customSubjectList');if(!el)return;
+  if(!customSubjects.length){el.innerHTML='<div class="muted">科目がありません。上から追加できます。</div>';return}
+  const chosen=customSubjects.find(x=>x.name===selectedName)||customSubjects[0];
+  const index=customSubjects.indexOf(chosen);
+  el.innerHTML=`<div class="subjectSelectWrap"><select id="editSubjectSelect" class="subjectPickerSelect" aria-label="編集する科目を選択">${customSubjects.map((x,i)=>`<option value="${i}" ${i===index?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
+  <div class="subjectEditor">
+    <input class="subjectNameInput" id="editSubjectName" maxlength="24" value="${esc(chosen.name)}" aria-label="科目名">
+    <div class="subjectColorControl">
+      <button type="button" class="subjectColorSwatchButton" id="editSubjectColorButton" style="background:${esc(chosen.color)}" aria-label="科目の色を変更"></button>
+      <span class="subjectColorHint">色を変更</span>
+      <input id="editSubjectColor" type="color" value="${esc(chosen.color)}" aria-label="${esc(chosen.name)}の色">
+    </div>
+    <div class="subjectEditorActions"><button type="button" id="saveEditedSubject" data-subject-save>保存</button><button type="button" id="removeEditedSubject" data-subject-remove>削除</button></div>
+  </div>`;
+  $('editSubjectSelect').onchange=()=>paintCustomSubjects(customSubjects[Number($('editSubjectSelect').value)]?.name);
+  $('editSubjectColorButton').onclick=()=>$('editSubjectColor').click();
+  $('editSubjectColor').oninput=()=>{$('editSubjectColorButton').style.background=$('editSubjectColor').value};
+
+  $('saveEditedSubject').onclick=()=>{
+    const i=Number($('editSubjectSelect').value),old=customSubjects[i];if(!old)return;
+    const name=$('editSubjectName').value.trim(),color=$('editSubjectColor').value;
+    if(!name){alert('科目名を入力してください');return}
+    if(name.length>24){alert('科目名は24文字以内にしてください');return}
+    if(customSubjects.some((x,j)=>j!==i&&x.name===name)){alert('同じ名前の科目がすでにあります');return}
+    const previous=old.name;customSubjects[i]={name,color};
+    if(previous!==name){sessions.forEach(v=>{if(v.subject===previous)v.subject=name});tasks.forEach(v=>{if(v.subject===previous)v.subject=name});if($('subject').value===previous)$('subject').value=name;if($('manualSubject').value===previous)$('manualSubject').value=name;if($('taskSubject').value===previous)$('taskSubject').value=name}
+    persistSubjects();refreshSubjectSelects();$('subject').value=name;paintCustomSubjects(name);save();paint();
+    $('profileStatus').textContent=`「${previous}」を「${name}」に変更しました。色も保存しました。`;
+  };
+  $('removeEditedSubject').onclick=()=>{
+    const i=Number($('editSubjectSelect').value),x=customSubjects[i];if(!x)return;
+    if(sessions.some(v=>v.subject===x.name)||tasks.some(v=>v.subject===x.name)){alert('この科目を使った学習記録または計画があるため削除できません。先に記録や計画の科目を変更してください。');return}
+    if(!confirm(`「${x.name}」を科目一覧から削除しますか？`))return;
+    customSubjects.splice(i,1);persistSubjects();refreshSubjectSelects();paintCustomSubjects();save();paint();
+  };
+}
+function addCustomSubject(){const name=$('newSubjectName').value.trim(),color=$('newSubjectColor').value;if(!name){alert('科目名を入力してください');return}if(allSubjects().includes(name)){alert('同じ名前の科目がすでにあります');return}if(name.length>24)return;customSubjects.push({name,color});persistSubjects();$('newSubjectName').value='';refreshSubjectSelects();paintCustomSubjects();$('subject').value=name;save();paint()}
 function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function dayEntries(d){return sessions.filter(s=>s.date===d).slice().sort((a,b)=>(a.time||'').localeCompare(b.time||''))}
 function buildBars(items,modeColors){let max=Math.max(0,...items.map(x=>x.sec));return items.map(x=>{let h=max>0&&x.sec>0?Math.max(0,x.sec/max*100):0;let parts=x.bySubject?Object.entries(x.bySubject).filter(([,v])=>v>0).sort((a,b)=>a[1]-b[1]).map(([sub,sec])=>`<div class="stackseg" style="height:${x.sec?sec/x.sec*100:0}%;background:${colorFor(sub)}" title="${esc(sub)} ${Math.floor(sec/60)}分"></div>`).join(''):'';return `<div class="barcol"><div class="barvalue">${x.sec?Math.floor(x.sec/60)+'m':''}</div><div class="stackbar" style="height:${h}%;${h===0?'display:none;':''}">${parts}</div><div class="barlabel">${x.label}</div></div>`}).join('')}
@@ -386,9 +448,9 @@ refreshSubjectSelects();paintCustomSubjects();$('addSubject').onclick=addCustomS
 $('saveProfile').onclick=()=>{profile.name=$('profileName').value.trim();let ng=parseInt($('settingsGoal').value,10);if(!ng||ng<1||ng>1440){alert('目標は1〜1440分で入力してください');return}goal=ng;save();paint();$('profileStatus').textContent='ユーザー名と目標を保存しました';};
 $('resetAll').onclick=()=>{if(confirm('学習記録・目標・ユーザー名をすべて初期化します。取り消せません。実行しますか？')){sessions=[];tasks=[];reminders=[];goal=120;monthlyTarget=1200;profile={name:''};localStorage.removeItem('studylog_v1_monthly_target');localStorage.removeItem('studylog_v1_reminders');localStorage.removeItem('studylog_v1_daily_start');dailyStartReminder={enabled:true,time:'19:00',lastDate:''};localStorage.removeItem(TKEY);clearTimerState();localStorage.removeItem(KEY);localStorage.removeItem(GKEY);localStorage.removeItem(PKEY);localStorage.removeItem(ACHKEY);localStorage.removeItem(ACHDATEKEY);achievementDates={};$('profileName').value='';$('settingsGoal').value=120;save();paintDailyStartSettings();paint();alert('初期化しました')}};
 $('export').onclick=()=>{let csv='日付,時刻,科目,秒数\\n'+sessions.map(s=>[s.date,s.time,s.subject,s.seconds].map(v=>`"${String(v).replaceAll('"','""')}"`).join(',')).join('\\n');let blob=new Blob(['\\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='StudyLog_records.csv';a.click();URL.revokeObjectURL(url)};
-$('backupExport').onclick=()=>{const data={app:'StudyLog',formatVersion:6,exportedAt:new Date().toISOString(),sessions,goal,monthlyTarget,profile,tasks,customSubjects,reminders,dailyStartReminder};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='StudyLog_backup_'+dateKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('backupExport').onclick=()=>{const data={app:'StudyLog',formatVersion:7,subjectCatalogVersion:1,exportedAt:new Date().toISOString(),sessions,goal,monthlyTarget,profile,tasks,customSubjects,reminders,dailyStartReminder};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='StudyLog_backup_'+dateKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $('backupImportTrigger').onclick=()=>$('backupFile').click();
-$('backupFile').onchange=async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data||!Array.isArray(data.sessions)||!Number.isFinite(Number(data.goal))||Number(data.goal)<1||Number(data.goal)>1440){throw new Error('形式が不正')}if(!confirm('バックアップの内容で現在の学習記録・目標・設定を置き換えます。続けますか？'))return;sessions=data.sessions.map(x=>{if(!x||typeof x.subject!=='string'||typeof x.date!=='string'||!Number.isFinite(Number(x.seconds))||Number(x.seconds)<=0)throw new Error('記録データに不正な項目');return {...x,seconds:Number(x.seconds),note:String(x.note||'')}});goal=Math.floor(Number(data.goal));monthlyTarget=Number.isFinite(Number(data.monthlyTarget))&&Number(data.monthlyTarget)>=1&&Number(data.monthlyTarget)<=44640?Math.floor(Number(data.monthlyTarget)):1200;profile=data.profile&&typeof data.profile==='object'?{name:String(data.profile.name||'')}:{name:''};if(data.tasks!==undefined&&!Array.isArray(data.tasks))throw new Error('タスクデータに不正な項目');if(data.reminders!==undefined&&!Array.isArray(data.reminders))throw new Error('リマインダーデータに不正な項目');reminders=Array.isArray(data.reminders)?data.reminders.filter(r=>r&&typeof r.title==='string'&&typeof r.at==='string').map(r=>({...r,id:String(r.id||('r'+Date.now()+Math.random())),done:!!r.done,notified:!!r.notified})):[];if(data.dailyStartReminder&&typeof data.dailyStartReminder==='object'){dailyStartReminder={enabled:data.dailyStartReminder.enabled!==false,time:/^([01]\d|2[0-3]):[0-5]\d$/.test(data.dailyStartReminder.time)?data.dailyStartReminder.time:'19:00',lastDate:String(data.dailyStartReminder.lastDate||'')}}else dailyStartReminder={enabled:true,time:'19:00',lastDate:''};tasks=Array.isArray(data.tasks)?data.tasks.filter(t=>t&&typeof t.title==='string').map(t=>({...t,id:String(t.id||('t'+Date.now()+Math.random())),done:!!t.done})):[];if(data.customSubjects!==undefined&&!Array.isArray(data.customSubjects))throw new Error('科目データに不正な項目');customSubjects=Array.isArray(data.customSubjects)?data.customSubjects.filter(x=>x&&typeof x.name==='string'&&!baseSubjects.includes(x.name)).map(x=>({name:x.name.slice(0,24),color:/^#[0-9a-f]{6}$/i.test(x.color)?x.color:'#55CFC2'})):[];localStorage.setItem(SKEY,JSON.stringify(customSubjects));localStorage.setItem('studylog_v1_monthly_target',String(monthlyTarget));refreshSubjectSelects();paintCustomSubjects();clearTimerState();save();paintReminders();paintDailyStartSettings();$('profileName').value=profile.name;$('settingsGoal').value=goal;paint();alert('バックアップを復元しました')}catch(err){alert('バックアップを読み込めませんでした。ファイル形式と内容を確認してください。')}finally{$('backupFile').value=''}};
+$('backupFile').onchange=async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data||!Array.isArray(data.sessions)||!Number.isFinite(Number(data.goal))||Number(data.goal)<1||Number(data.goal)>1440){throw new Error('形式が不正')}if(!confirm('バックアップの内容で現在の学習記録・目標・設定を置き換えます。続けますか？'))return;sessions=data.sessions.map(x=>{if(!x||typeof x.subject!=='string'||typeof x.date!=='string'||!Number.isFinite(Number(x.seconds))||Number(x.seconds)<=0)throw new Error('記録データに不正な項目');return {...x,seconds:Number(x.seconds),note:String(x.note||'')}});goal=Math.floor(Number(data.goal));monthlyTarget=Number.isFinite(Number(data.monthlyTarget))&&Number(data.monthlyTarget)>=1&&Number(data.monthlyTarget)<=44640?Math.floor(Number(data.monthlyTarget)):1200;profile=data.profile&&typeof data.profile==='object'?{name:String(data.profile.name||'')}:{name:''};if(data.tasks!==undefined&&!Array.isArray(data.tasks))throw new Error('タスクデータに不正な項目');if(data.reminders!==undefined&&!Array.isArray(data.reminders))throw new Error('リマインダーデータに不正な項目');reminders=Array.isArray(data.reminders)?data.reminders.filter(r=>r&&typeof r.title==='string'&&typeof r.at==='string').map(r=>({...r,id:String(r.id||('r'+Date.now()+Math.random())),done:!!r.done,notified:!!r.notified})):[];if(data.dailyStartReminder&&typeof data.dailyStartReminder==='object'){dailyStartReminder={enabled:data.dailyStartReminder.enabled!==false,time:/^([01]\d|2[0-3]):[0-5]\d$/.test(data.dailyStartReminder.time)?data.dailyStartReminder.time:'19:00',lastDate:String(data.dailyStartReminder.lastDate||'')}}else dailyStartReminder={enabled:true,time:'19:00',lastDate:''};tasks=Array.isArray(data.tasks)?data.tasks.filter(t=>t&&typeof t.title==='string').map(t=>({...t,id:String(t.id||('t'+Date.now()+Math.random())),done:!!t.done})):[];if(data.customSubjects!==undefined&&!Array.isArray(data.customSubjects))throw new Error('科目データに不正な項目');customSubjects=Array.isArray(data.customSubjects)?data.customSubjects.filter(validSubject).map(x=>({name:x.name.slice(0,24),color:/^#[0-9a-f]{6}$/i.test(x.color)?x.color:'#55CFC2'})):[];if(data.subjectCatalogVersion!==1&&!customSubjects.some(x=>baseSubjects.includes(x.name)))customSubjects=[...baseSubjects.map(name=>({name,color:colors[name]})),...customSubjects];persistSubjects();localStorage.setItem('studylog_v1_monthly_target',String(monthlyTarget));refreshSubjectSelects();paintCustomSubjects();clearTimerState();save();paintReminders();paintDailyStartSettings();$('profileName').value=profile.name;$('settingsGoal').value=goal;paint();alert('バックアップを復元しました')}catch(err){alert('バックアップを読み込めませんでした。ファイル形式と内容を確認してください。')}finally{$('backupFile').value=''}};
 refreshSubjectSelects();paintCustomSubjects();paint();paintTasks();paintDailyStartSettings();updateNotificationStatus();$('reminderAt').value=defaultReminderDate();restoreTimerState();window.addEventListener('pagehide',saveTimerState);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveTimerState()});
 })();
 </script></main>
